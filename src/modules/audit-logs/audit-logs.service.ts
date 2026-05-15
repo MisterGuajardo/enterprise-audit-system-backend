@@ -11,8 +11,16 @@ import { ConfigService } from '@nestjs/config/dist/config.service';
 
 @Injectable()
 export class AuditLogService extends BaseService<AuditLog> {
+
+  private readonly companyName: string;
+  private readonly companyLogo: string | null;
+  private readonly adminName: string;
+
   constructor(private readonly auditLogRepository: AuditLogRepository, private readonly configService: ConfigService,) {
     super(auditLogRepository);
+    this.companyName = this.configService.get<string>('app.companyName') || 'Empresa No Configurada';
+    this.companyLogo = this.configService.get<string>('app.companyLogoBase64') || null;
+    this.adminName = this.configService.get<string>('app.systemAdminName') || 'Administrador Automático';
   }
 
   async update(id: string, data: DeepPartial<AuditLog>, manager?: EntityManager): Promise<AuditLog> {
@@ -60,9 +68,9 @@ export class AuditLogService extends BaseService<AuditLog> {
       totalEvents: formattedLogs.length,
       logs: formattedLogs,
 
-      companyName: this.configService.get<string>('app.company.name'),
-      companyLogoBase64: this.configService.get<string>('app.company.logo'),
-      authorizedBy: this.configService.get<string>('app.company.adminName'),
+      companyName: this.companyName,
+      companyLogoBase64: this.companyLogo,
+      authorizedBy: this.adminName,
       digitalSignatureBase64: null,
       documentHash: null,
     });

@@ -6,6 +6,7 @@ import { AuditLogWorker } from './workers/audit-log.worker';
 import { AuditLogController } from './audit-logs.controller';
 import { AuditLogRepository } from './audit-logs.repository';
 import { AuditLogService } from './audit-logs.service';
+import { ConfigModule } from '@nestjs/config';
 
 @Module({
   imports: [
@@ -13,6 +14,7 @@ import { AuditLogService } from './audit-logs.service';
     BullModule.registerQueue({
       name: 'audit_logs',
     }),
+    ConfigModule,
   ],
   controllers: [AuditLogController],
   providers: [AuditLogRepository, AuditLogService, AuditLogWorker],
