@@ -7,10 +7,11 @@ import * as path from 'path';
 import { BaseService } from '../base/base.service';
 import { AuditLogRepository } from './audit-logs.repository';
 import { AuditLog } from './entities/audit-log.entity';
+import { ConfigService } from '@nestjs/config/dist/config.service';
 
 @Injectable()
 export class AuditLogService extends BaseService<AuditLog> {
-  constructor(private readonly auditLogRepository: AuditLogRepository) {
+  constructor(private readonly auditLogRepository: AuditLogRepository, private readonly configService: ConfigService,) {
     super(auditLogRepository);
   }
 
@@ -59,10 +60,9 @@ export class AuditLogService extends BaseService<AuditLog> {
       totalEvents: formattedLogs.length,
       logs: formattedLogs,
 
-      companyName: process.env.COMPANY_NAME || 'Axioma System SpA',
-      companyLogoBase64: process.env.COMPANY_LOGO_BASE64 || null,
-
-      authorizedBy: process.env.SYSTEM_ADMIN_NAME || 'Automated Audit System',
+      companyName: this.configService.get<string>('app.company.name'),
+      companyLogoBase64: this.configService.get<string>('app.company.logo'),
+      authorizedBy: this.configService.get<string>('app.company.adminName'),
       digitalSignatureBase64: null,
       documentHash: null,
     });

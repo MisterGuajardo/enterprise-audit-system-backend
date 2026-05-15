@@ -21,4 +21,9 @@ export const validationSchema = Joi.object({
   // Redis validation
   REDIS_HOST: Joi.string().required(),
   REDIS_PORT: Joi.number().required(),
+
+  // Company info validation
+  COMPANY_NAME: Joi.string().default('Boilerplate Standard Corp'),
+  COMPANY_LOGO_BASE64: Joi.string().allow('').optional(),
+  SYSTEM_ADMIN_NAME: Joi.string().default('System Administrator'),
 });
